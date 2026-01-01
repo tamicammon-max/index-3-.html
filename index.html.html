@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.I.S. - Spiritually Inspired Scripts | Faith-Based Gifts & Wall Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --purple: #667eea;
+            --deep-purple: #764ba2;
+            --navy: #0f2027;
+            --dark-blue: #16213e;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--dark-blue) 50%, #2c5364 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 80px 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 7rem;
+            font-weight: 300;
+            color: var(--gold);
+            letter-spacing: 15px;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero-tagline {
+            font-size: 1.5rem;
+            color: #fff;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .hero-divider {
+            width: 150px;
+            height: 2px;
+            background: var(--gold);
+            margin: 40px auto;
+        }
+
+        .hero-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+            background: #e5c158;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, 15px); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 20px;
+            background: #fff;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            text-align: center;
+            color: var(--navy);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 30px auto 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid var(--gold);
+            z-index: 0;
+        }
+
+        .book-cover {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, var(--purple), var(--deep-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-cover-text {
+            text-align: center;
+            color: #fff;
+            padding: 40px;
+        }
+
+        .book-cover-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .book-cover-text p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #555;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+        }
+
+        .about-text .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        /* Collections Section */
+        .collections {
+            padding: 120px 20px;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #fff 100%);
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+        }
+
+        .collection-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .collection-image {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .collection-1 {
+            background: linear-gradient(135deg, var(--purple), var(--deep-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .collection-2 {
+            background: linear-gradient(to bottom, #1a237e, #3949ab, #ff6f00);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 700;
+        }
+
+        .collection-3 {
+            background: linear-gradient(135deg, var(--navy), #2c5364);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .collection-info {
+            padding: 30px;
+        }
+
+        .collection-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .collection-info p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .collection-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .collection-link:hover {
+            color: var(--deep-purple);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 120px 20px;
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .testimonials .section-title {
+            color: var(--gold);
+        }
+
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 80px auto 0;
+            text-align: center;
+        }
+
+        .testimonial {
+            padding: 60px;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 2;
+            margin-bottom: 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .testimonial-author {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 150px 20px;
+            background: linear-gradient(135deg, var(--purple), var(--deep-purple));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: starfield 60s linear infinite;
+        }
+
+        @keyframes starfield {
+            from { transform: translateY(0); }
+            to { transform: translateY(100px); }
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-cta h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: #fff;
+            font-weight: 300;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            margin-bottom: 50px;
+        }
+
+        .cta-button-white {
+            background: #fff;
+            color: var(--deep-purple);
+        }
+
+        .cta-button-white:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 20px;
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .collections-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-logo {
+                font-size: 4rem;
+                letter-spacing: 8px;
+            }
+
+            .hero-tagline {
+                font-size: 1rem;
+            }
+
+            .hero-message {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .final-cta h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-logo">S.I.S.</h1>
+            <p class="hero-tagline">Spiritually Inspired Scripts</p>
+            <div class="hero-divider"></div>
+            <p class="hero-message">
+                "Make the decision to be free"
+            </p>
+            <a href="#collections" class="cta-button">Shop Collection</a>
+        </div>
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <h2 class="section-title">The Story Behind S.I.S.</h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="book-cover">
+                        <div class="book-cover-text">
+                            <h3>S.I.S.</h3>
+                            <p>Spiritually Inspired Scripts</p>
+                            <p style="margin-top: 20px; font-size: 1rem;">Volume I</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p>
+                        S.I.S. (Spiritually Inspired Scripts) was born from a journey of healing, transparency, and divine inspiration. Author Tami Magby's powerful book exposes her path to wholeness and the proclamations necessary for true liberation.
+                    </p>
+                    <p>
+                        Every product in our collection carries the same message that inspired the book: <strong>You can decide you are not defeated. You can decide you are not a victim.</strong> No violation, no internal battle, nothing done to you can define you.
+                    </p>
+                    <p>
+                        These aren't just products—they're daily reminders to forge through the haunting shadows, to infiltrate your mind with liberty, and to make the decision to be free.
+                    </p>
+                    <p class="signature">— Tami Magby</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section class="collections" id="collections">
+        <div class="section-container">
+            <h2 class="section-title">Our Collections</h2>
+            <div class="collections-grid">
+                <!-- Liberation Series -->
+                <div class="collection-card">
+                    <div class="collection-image collection-1">
+                        LIBERATION<br>SERIES
+                    </div>
+                    <div class="collection-info">
+                        <h3>Liberation Series</h3>
+                        <p>Powerful declarations of freedom, healing, and overcoming. Bold designs that proclaim your decision to be free from the past and embrace wholeness.</p>
+                        <a href="#" class="collection-link">Explore Collection →</a>
+                    </div>
+                </div>
+
+                <!-- Gaze Up Series -->
+                <div class="collection-card">
+                    <div class="collection-image collection-2">
+                        GAZE<br>↑<br>UP
+                    </div>
+                    <div class="collection-info">
+                        <h3>Gaze Up Series</h3>
+                        <p>Inspired by the journey from Lagrange to Atlanta, where gazing up began. Designs that remind you to keep your eyes on the heights, toward opulence.</p>
+                        <a href="#" class="collection-link">Explore Collection →</a>
+                    </div>
+                </div>
+
+                <!-- Pastor Appreciation -->
+                <div class="collection-card">
+                    <div class="collection-image collection-3">
+                        SHEPHERD<br>OF<br>SOULS
+                    </div>
+                    <div class="collection-info">
+                        <h3>Pastor Appreciation</h3>
+                        <p>Elegant gifts to honor faithful leaders and shepherds. Perfect for October Pastor Appreciation Month or any time you want to express gratitude.</p>
+                        <a href="#" class="collection-link">Explore Collection →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="section-container">
+            <h2 class="section-title">What Our Community Says</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <p class="testimonial-text">
+                        "The 'Make the Decision to Be Free' print hangs in my office as a daily reminder. It's more than decor—it's my declaration of independence from the past."
+                    </p>
+                    <p class="testimonial-author">— Sarah M., Atlanta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <h2>Face the Violation.<br>Admit the Hurt.<br>Make the Decision to Be Free.</h2>
+            <p>
+                Join thousands who have chosen liberation over limitation. Every product carries a message of hope, healing, and unyielding courage.
+            </p>
+            <a href="#collections" class="cta-button cta-button-white">Start Your Journey</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">S.I.S.</div>
+        <p style="letter-spacing: 2px; margin-bottom: 20px;">SPIRITUALLY INSPIRED SCRIPTS</p>
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#collections">Shop</a>
+            <a href="#">Contact</a>
+            <a href="#">Book</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.85rem;">
+            © 2024 S.I.S. Spiritually Inspired Scripts. All rights reserved.
+        </p>
+    </footer>
+</body>
+</html>
